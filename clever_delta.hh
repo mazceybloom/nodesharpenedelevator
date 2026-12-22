@@ -7,7 +7,6 @@ namespace clever_delta {
     void iterate_reverse_and_add();
     void generate_lazy_caterer_sequence();
     void validate_isbn13_number();
-    void morse_code_encode_text();
     void count_quadratic_residues();
 
 }
