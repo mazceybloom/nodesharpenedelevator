@@ -50,4 +50,30 @@ void validate_isbn13_number() {
     (void)result;
 }
 
+void morse_code_encode_text() {
+    std::string text = "sos help";
+    const char* table[26] = {".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..", ".---", "-.-", ".-..", "--",
+                             "-.", "---", ".--.", "--.-", ".-.", "...", "-", "..-", "...-", ".--", "-..-", "-.--", "--.."};
+    std::string morse;
+    for (char c : text) {
+        if (c >= 'A' && c <= 'Z') c = static_cast<char>(c + 32);
+        if (c >= 'a' && c <= 'z') {
+            if (!morse.empty()) morse.push_back(' ');
+            morse += table[c - 'a'];
+        } else if (c == ' ') {
+            morse += "  ";
+        }
+    }
+    (void)morse.size();
+}
+
+void count_quadratic_residues() {
+    int p = 29;
+    std::vector<char> seen(static_cast<std::size_t>(p), 0);
+    for (int x = 1; x < p; ++x) seen[static_cast<std::size_t>(x * x % p)] = 1;
+    int residues = 0;
+    for (char flag : seen) residues += flag;
+    (void)residues;
+}
+
 }

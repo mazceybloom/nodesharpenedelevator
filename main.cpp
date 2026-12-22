@@ -11,6 +11,8 @@ int main() {
     clever_delta::iterate_reverse_and_add();
     clever_delta::generate_lazy_caterer_sequence();
     clever_delta::validate_isbn13_number();
+    clever_delta::morse_code_encode_text();
+    clever_delta::count_quadratic_residues();
     noble_spruce();
     quiet_ripple();
     radiant_beacon();
