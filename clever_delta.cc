@@ -59,4 +59,40 @@ void count_quadratic_residues() {
     (void)residues;
 }
 
+void morse_code_encode_text() {
+    std::string text = "sos help";
+    const char* table[26] = {".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..", ".---", "-.-", ".-..", "--",
+                             "-.", "---", ".--.", "--.-", ".-.", "...", "-", "..-", "...-", ".--", "-..-", "-.--", "--.."};
+    std::string morse;
+    for (char c : text) {
+        if (c >= 'A' && c <= 'Z') c = static_cast<char>(c + 32);
+        if (c >= 'a' && c <= 'z') {
+            if (!morse.empty()) morse.push_back(' ');
+            morse += table[c - 'a'];
+        } else if (c == ' ') {
+            morse += "  ";
+        }
+    }
+    (void)morse.size();
+}
+
+void sum_totient_over_divisors() {
+    int n = 60;
+    int total = 0;
+    for (int d = 1; d <= n; ++d) {
+        if (n % d != 0) continue;
+        int phi = d, rest = d;
+        for (int p = 2; p * p <= rest; ++p) {
+            if (rest % p == 0) {
+                while (rest % p == 0) rest /= p;
+                phi -= phi / p;
+            }
+        }
+        if (rest > 1) phi -= phi / rest;
+        total += phi;
+    }
+    bool identity = (total == n);
+    (void)identity;
+}
+
 }
